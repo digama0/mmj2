@@ -561,10 +561,10 @@ public class Systemizer {
         try {
             f = isInFilesAlreadyLoaded(filesAlreadyLoaded, filePath,
                 currSrcStmt.includeFileName);
+            // Metamath's file inclusion rules ignore subsequent references
+            // to the same file, as well as self- and top-level references.
             if (f == null)
-                raiseParseException(
-                    new MMIOException(MMIOConstants.ERRMSG_INCL_FILE_DUP,
-                        currSrcStmt.includeFileName));
+                return;
             tokenizer = IncludeFile.initIncludeFile(fileList, f,
                 currSrcStmt.includeFileName, statementizer);
         } catch (final FileNotFoundException e) {
